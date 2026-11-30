@@ -1,0 +1,23 @@
+# Render — serviço gratuito (worker) para o bot da Kroma'store MARKET!
+# O bot usa polling (não precisa de servidor web), por isso é um "worker".
+# No plano gratuito o worker pode dormir; ao receber mensagens ele acorda.
+# Para ficar sempre ligado, use um plano pago ou um VPS barato.
+services:
+  - type: worker
+    name: kromastore-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_TELEGRAM_ID
+        sync: false
+      - key: TON_WALLET
+        value: UQB5aOuK3kNgFTNdPoAqc7JAZrAGASAZq8S0T_bkpi0Y2rdf
+      - key: BEP20_WALLET
+        value: 0x1946e7630126c53468FB6dB538A452193C516094
+      - key: FAUCETPAY_EMAIL
+        value: norzitoa@gmail.com
+      - key: BSCSCAN_API_KEY
+        sync: false
